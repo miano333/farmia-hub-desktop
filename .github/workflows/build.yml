@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -18,8 +21,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Zainstaluj Electron i builder
-        run: npm install --save-dev electron electron-builder
+      - name: Zainstaluj zależności, Electron i builder
+        run: |
+          npm install
+          npm install --save-dev electron electron-builder
 
       - name: Wyrenderuj ostrą ikonę PNG 512x512 z icon.svg
         shell: bash
@@ -27,10 +32,12 @@ jobs:
           npm install --no-save sharp
           node -e "require('sharp')('icon.svg').resize(512, 512).png().toFile('icon.png')"
 
-      - name: Zbuduj instalator EXE
-        run: npx electron-builder --win --x64 --publish never
+      - name: Zbuduj i opublikuj instalator EXE w Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --x64 --publish always
 
-      - name: Zapisz gotowy plik EXE do pobrania
+      - name: Zapisz gotowy plik EXE jako artefakt
         uses: actions/upload-artifact@v4
         with:
           name: FarmiaHub-Setup
