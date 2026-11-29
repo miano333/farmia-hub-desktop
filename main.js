@@ -2,7 +2,7 @@ const { app, BrowserWindow, Tray, Menu, shell, session, nativeImage } = require(
 const path = require('path');
 
 // TUTAJ WKLEJ ADRES SWOJEGO KOMUNIKATORA NA VERCELU:
-const APP_URL = 'komunikator-farmia.vercel.app';
+const APP_URL = 'https://komunikator-farmia.vercel.app';
 const APP_ORIGIN = new URL(APP_URL).origin;
 
 // Nazwa aplikacji w powiadomieniach Windows
