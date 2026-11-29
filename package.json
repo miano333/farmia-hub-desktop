@@ -1,0 +1,36 @@
+{
+  "name": "farmia-hub-desktop",
+  "version": "1.0.0",
+  "description": "Komunikator Farmia Hub na Windows",
+  "main": "main.js",
+  "build": {
+    "appId": "pl.farmia.hub",
+    "productName": "Farmia Hub",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Farmia Hub",
+      "runAfterFinish": true,
+      "artifactName": "FarmiaHub-Setup.exe"
+    }
+  }
+}
